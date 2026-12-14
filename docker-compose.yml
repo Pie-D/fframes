@@ -1,0 +1,25 @@
+services:
+  fframes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fframes-builder:local
+    network_mode: "none"
+    user: "${HOST_UID:-1007}:${HOST_GID:-1007}"
+    working_dir: /workspace
+    environment:
+      CARGO_HOME: /cargo-home
+      CARGO_TARGET_DIR: /target-cache
+      CARGO_TERM_COLOR: always
+      FFMPEG_FORCE_BUILD: "1"
+      RAYON_NUM_THREADS: "32"
+      HOME: /tmp
+    volumes:
+      - .:/workspace
+      - fframes-cargo-cache:/cargo-home
+      - fframes-target-cache:/target-cache
+    command: ["cargo", "--version"]
+
+volumes:
+  fframes-cargo-cache:
+  fframes-target-cache:
